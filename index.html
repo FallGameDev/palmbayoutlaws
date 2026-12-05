@@ -57,7 +57,7 @@ select{max-width:230px;font:inherit;font-size:12px;background:#0a0a1f;color:#fff
   <div class="card pick sel" data-n="Michael"><b style="color:#5aa0ff">Michael</b>Cool, calm, and a fast talker.</div>
   <div class="card pick" data-n="Michelle"><b style="color:var(--pink)">Michelle</b>Bold, sharp, and always on the move.</div>
  </div>
- <div class="card" style="font-size:14px">WASD walk, Shift run, Space jump, J or click punch, F get in or out of cars, E go inside buildings, use things inside, and do job actions, R radio, M mute, mouse look (click the game). In a car: W/S gas, A/D steer, Space brake. Needs a keyboard. Turn your sound on!<br><br><b>Tip:</b> go inside Neon Nights Club and find the dressing room to switch characters. Jennifer is waiting there.</div>
+ <div class="card" style="font-size:14px">WASD walk, Shift run, Space jump, J or click punch, F get in or out of cars, E go inside buildings, use things inside, and do job actions, R radio, M mute, mouse look (click the game). In a car: W/S gas, A/D steer, Space brake. Needs a keyboard. Turn your sound on!<br><br><b>Tip:</b> go inside Neon Nights Club and find the dressing room to take off clothes.</div>
  <div class="card" style="font-size:13px"><b>Voices</b> (pick ones that sound good, then press Test)<div id="vo"></div></div>
  <button class="btn" id="play">PLAY</button>
 </div>
@@ -137,8 +137,8 @@ function radio(){station^=1;step=0;nextT=0;say('You are tuned to '+ST[station].n
 
 /* ===== TEXT TO SPEECH: a different voice for each speaker ===== */
 let VOICES=[],VSEL={},lastSay=0,subT=0;
-const ROLES=['Michael','Michelle','Jennifer','DJ','Cop','Clerk'];
-const LOOK={Michael:[.9,1],Michelle:[1.1,1],Jennifer:[1.25,1.02],DJ:[.8,1.12],Cop:[.7,1.15],Clerk:[1.2,1.05]}; // [pitch, rate]
+const ROLES=['Michael','Michelle','MichelleNude','DJ','Cop','Clerk'];
+const LOOK={Michael:[.9,1],Michelle:[1.1,1],MichelleNude:[1.1,1],DJ:[.8,1.12],Cop:[.7,1.15],Clerk:[1.2,1.05]}; // [pitch, rate]
 const FEM=/female|zira|samantha|karen|aria|jenny|hazel|susan|victoria|moira|tessa|fiona|emma|sonia|libby|ava|allison|nora|serena|kate/i;
 const MALE=/male|david|mark|daniel|alex|fred|guy|davis|christopher|george|james|ryan|tom|eric|roger|brian|andrew|liam|oliver|arthur|rishi|aaron/i;
 const isF=n=>FEM.test(n),isM=n=>!isF(n)&&MALE.test(n);
@@ -146,7 +146,7 @@ const qual=v=>(/natural|neural|online|premium|enhanced|siri/i.test(v.name)?3:0)+
 function loadVoices(){ // find the best English voices and give each speaker a different one
  VOICES=speechSynthesis.getVoices().filter(v=>/^en/i.test(v.lang)).sort((a,b)=>qual(b)-qual(a));
  const M=VOICES.filter(v=>isM(v.name)),F=VOICES.filter(v=>isF(v.name)),O=VOICES;
- const def={Michael:M[0]||O[0],Michelle:F[0]||O[1]||O[0],DJ:M[1]||M[0]||O[0],Cop:M[2]||M[0]||O[0],Clerk:F[1]||F[0]||O[0],Jennifer:F[2]||F[1]||F[0]||O[1]||O[0]};
+ const def={Michael:M[0]||O[0],Michelle:F[0]||O[1]||O[0],DJ:M[1]||M[0]||O[0],Cop:M[2]||M[0]||O[0],Clerk:F[1]||F[0]||O[0],MichelleNude:F[2]||F[1]||F[0]||O[1]||O[0]};
  ROLES.forEach(r=>{if(!VSEL[r]||!VOICES.find(v=>v.name==VSEL[r]))VSEL[r]=def[r]?def[r].name:''});
  fillVoiceUI();
 }
@@ -550,7 +550,7 @@ function useStation(){
  if(r&&r.refund){P.cash+=cost||0;say(r.refund,'Clerk',true)}else if(typeof r=='string'&&r)say(r,'Clerk',true);
 }
 function updateStations(){if(inside)inside.anim.forEach(f=>f(T))}
-const LINES={Michael:'Fresh look. Back to business.',Michelle:'Michelle is back in the house.',Jennifer:'Hi Palm Bay. I am Jennifer, and I am ready.'};
+const LINES={Michael:'Fresh look. Back to business.',Michelle:'Michelle is back in the house.',MichelleNude:'Hi Palm Bay. I am back naked, and I am ready.'};
 function switchTo(name){
  if(name==who)return {refund:'You are already '+name+'.'};
  who=name;buildHero();
@@ -614,7 +614,7 @@ function useE(){ // E key: do a job action, use something inside a building, or 
 const CHARS={
  Michael:{file:'m.glb',col:0x5aa0ff,look:[0x2d7dff,0xe0a070,0x3a2a1a,false]},
  Michelle:{file:'f1.glb',col:0xff3d81,look:[0xff3d81,0xc98a5e,0x1a1a2a,true]},
- Jennifer:{file:'f2.glb',col:0x8b5cf6,look:[0x8b5cf6,0xf0c9a8,0xc2762e,true]}
+ MichelleNude:{file:'f2.glb',col:0x8b5cf6,look:[0x8b5cf6,0xf0c9a8,0xc2762e,true]}
 };
 const MODELS={},MODELPROG={};
 function measure(o){ // true bounding box of the posed model (skinned meshes included)
@@ -629,6 +629,7 @@ function measure(o){ // true bounding box of the posed model (skinned meshes inc
 function fixMats(m){ // the Mixamo/Fuse export marks everything see-through; make skin solid, hair cut-out, glasses clear
  const f=mat=>{
   mat.metalness=0;mat.roughness=.85;mat.roughnessMap=null;mat.metalnessMap=null;if(mat.normalScale)mat.normalScale.set(0,0);if(mat.emissive)mat.emissive.setHex(0);
+  if(mat.map){mat.map.encoding=THREE.LinearEncoding;mat.map.needsUpdate=true;mat.emissiveMap=mat.map;mat.emissive.setRGB(.2,.2,.2)} // this scene is not gamma-corrected, so show textures as they are and keep them readable at night
   const n=(m.name||'')+' '+(mat.name||'');mat.side=THREE.DoubleSide;
   if(/hair/i.test(n)){mat.transparent=false;mat.alphaTest=.5}
   else if(/eyewear|glass/i.test(n)){mat.transparent=true;mat.depthWrite=false}
@@ -639,7 +640,7 @@ function fixMats(m){ // the Mixamo/Fuse export marks everything see-through; mak
 }
 function prepModel(g){
  const o=g.scene;
- o.traverse(m=>{if(m.isMesh){m.frustumCulled=false;if(m.isSkinnedMesh)fixMats(m)}});
+ o.traverse(m=>{if(m.isMesh){m.frustumCulled=false;fixMats(m)}});
  if(g.animations&&g.animations.length){const mx=new THREE.AnimationMixer(o);mx.clipAction(g.animations[0]).play();mx.update(.05)} // apply the saved pose once
  const bx=measure(o),h=bx.max.y-bx.min.y;if(!isFinite(h)||h<1e-4)throw new Error('model has no size');
  const sc=2.7/h,c=bx.getCenter(new THREE.Vector3()),holder=new THREE.Group();
