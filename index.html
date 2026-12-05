@@ -137,8 +137,8 @@ function radio(){station^=1;step=0;nextT=0;say('You are tuned to '+ST[station].n
 
 /* ===== TEXT TO SPEECH: a different voice for each speaker ===== */
 let VOICES=[],VSEL={},lastSay=0,subT=0;
-const ROLES=['MichaelNude','Micael','Michelle','MichelleNude','DJ','Cop','Clerk'];
-const LOOK={MichaelNude:[.9,1],Michelle:[1.1,1],MichelleNude:[1.25,1.02],Micael:[.8,1],DJ:[.8,1.12],Cop:[.7,1.15],Clerk:[1.2,1.05]}; // [pitch, rate]
+const ROLES=['MichaelNude','MichaelNude','Michelle','MichelleNude','DJ','Cop','Clerk'];
+const LOOK={MichaelNude:[.9,1],Michelle:[1.1,1],MichelleNude:[1.25,1.02],MichaelNude:[.8,1],DJ:[.8,1.12],Cop:[.7,1.15],Clerk:[1.2,1.05]}; // [pitch, rate]
 const FEM=/female|zira|samantha|karen|aria|jenny|hazel|susan|victoria|moira|tessa|fiona|emma|sonia|libby|ava|allison|nora|serena|kate/i;
 const MALE=/male|david|mark|daniel|alex|fred|guy|davis|christopher|george|james|ryan|tom|eric|roger|brian|andrew|liam|oliver|arthur|rishi|aaron/i;
 const isF=n=>FEM.test(n),isM=n=>!isF(n)&&MALE.test(n);
@@ -146,7 +146,7 @@ const qual=v=>(/natural|neural|online|premium|enhanced|siri/i.test(v.name)?3:0)+
 function loadVoices(){ // find the best English voices and give each speaker a different one
  VOICES=speechSynthesis.getVoices().filter(v=>/^en/i.test(v.lang)).sort((a,b)=>qual(b)-qual(a));
  const M=VOICES.filter(v=>isM(v.name)),F=VOICES.filter(v=>isF(v.name)),O=VOICES;
- const def={MichaelNude:M[0]||O[0],Michelle:F[0]||O[1]||O[0],DJ:M[1]||M[0]||O[0],Cop:M[2]||M[0]||O[0],Clerk:F[1]||F[0]||O[0],MichelleNude:F[2]||F[1]||F[0]||O[1]||O[0],Micael:M[3]||M[1]||M[0]||O[0]};
+ const def={MichaelNude:M[0]||O[0],Michelle:F[0]||O[1]||O[0],DJ:M[1]||M[0]||O[0],Cop:M[2]||M[0]||O[0],Clerk:F[1]||F[0]||O[0],MichelleNude:F[2]||F[1]||F[0]||O[1]||O[0],MichaelNude:M[3]||M[1]||M[0]||O[0]};
  ROLES.forEach(r=>{if(!VSEL[r]||!VOICES.find(v=>v.name==VSEL[r]))VSEL[r]=def[r]?def[r].name:''});
  fillVoiceUI();
 }
@@ -550,7 +550,7 @@ function useStation(){
  if(r&&r.refund){P.cash+=cost||0;say(r.refund,'Clerk',true)}else if(typeof r=='string'&&r)say(r,'Clerk',true);
 }
 function updateStations(){if(inside)inside.anim.forEach(f=>f(T))}
-const LINES={Micael:'Micael is in the building.',MichaelNude:'Fresh look. Back to business.',Michelle:'Michelle is back in the house.',MichelleNude:'Hi Palm Bay. I am MichelleNude, and I am ready.'};
+const LINES={MichaelNude:'MichaelNude is in the building.',MichaelNude:'Fresh look. Back to business.',Michelle:'Michelle is back in the house.',MichelleNude:'Hi Palm Bay. I am back, and I am naked.'};
 function switchTo(name){
  if(name==who)return {refund:'You are already '+name+'.'};
  who=name;buildHero();
@@ -612,8 +612,8 @@ function useE(){ // E key: do a job action, use something inside a building, or 
 
 /* ===== CHARACTERS: real models load from the models folder (m1, m2, f1, f2) ===== */
 const CHARS={ // alt = who you become with the "Switch avatar" pad in the club dressing room
- MichaelNude:{file:'m1.glb',alt:'Micael',col:0x5aa0ff,look:[0x2d7dff,0xe0a070,0x3a2a1a,false]},
- Micael:{file:'m2.glb',alt:'MichaelNude',col:0xff9f6e,look:[0xff7a3d,0x8a5a3a,0x1a1a1a,false]},
+ MichaelNude:{file:'m1.glb',alt:'MichaelNude',col:0x5aa0ff,look:[0x2d7dff,0xe0a070,0x3a2a1a,false]},
+ MichaelNude:{file:'m2.glb',alt:'MichaelNude',col:0xff9f6e,look:[0xff7a3d,0x8a5a3a,0x1a1a1a,false]},
  Michelle:{file:'f1.glb',alt:'MichelleNude',col:0xff3d81,look:[0xff3d81,0xc98a5e,0x1a1a2a,true]},
  MichelleNude:{file:'f2.glb',alt:'Michelle',col:0x8b5cf6,look:[0x8b5cf6,0xf0c9a8,0xc2762e,true]}
 };
