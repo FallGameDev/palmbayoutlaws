@@ -54,10 +54,10 @@ select{max-width:230px;font:inherit;font-size:12px;background:#0a0a1f;color:#fff
 <div id="menu" class="screen hide">
  <h1>PALM BAY<br>OUTLAWS</h1><p>A Here Studios game</p>
  <div class="row">
-  <div class="card pick sel" data-n="Michael"><b style="color:#5aa0ff">Michael</b>Cool, calm, and a fast talker.</div>
+  <div class="card pick sel" data-n="MichaelNude"><b style="color:#5aa0ff">MichaelNude</b>Cool, calm, and a fast talker.</div>
   <div class="card pick" data-n="Michelle"><b style="color:var(--pink)">Michelle</b>Bold, sharp, and always on the move.</div>
  </div>
- <div class="card" style="font-size:14px">WASD walk, Shift run, Space jump, J or click punch, F get in or out of cars, E go inside buildings, use things inside, and do job actions, R radio, M mute, mouse look (click the game). In a car: W/S gas, A/D steer, Space brake. Needs a keyboard. Turn your sound on!<br><br><b>Tip:</b> go inside Neon Nights Club and find the dressing room to take off clothes.</div>
+ <div class="card" style="font-size:14px">WASD walk, Shift run, Space jump, J or click punch, F get in or out of cars, E go inside buildings, use things inside, and do job actions, R radio, M mute, mouse look (click the game). In a car: W/S gas, A/D steer, Space brake. Needs a keyboard. Turn your sound on!<br><br><b>Tip:</b> go inside Neon Strip Club and use the dressing room to take off your clothes.</div>
  <div class="card" style="font-size:13px"><b>Voices</b> (pick ones that sound good, then press Test)<div id="vo"></div></div>
  <button class="btn" id="play">PLAY</button>
 </div>
@@ -94,7 +94,7 @@ const near=v=>clamp(Math.round((v-40)/80)*80+40,-280,280); // snap a number to t
 const POP=[0xff3d81,0x22d3ee,0xffd23f,0x8b5cf6,0x4dffb0,0xff9f6e,0x5b8def];
 
 /* ===== MENU FLOW ===== */
-let who='Michael';
+let who='MichaelNude';
 // twinkling stars on every menu screen
 document.querySelectorAll('.screen').forEach(s=>{let h='';for(let i=0;i<70;i++)h+=`<i style="left:${Math.random()*100}%;top:${Math.random()*100}%;width:${1+Math.random()*3}px;height:${1+Math.random()*3}px;opacity:${.3+Math.random()*.7}"></i>`;const d=document.createElement('div');d.className='sky';d.innerHTML=h;s.prepend(d)});
 document.querySelectorAll('.pick').forEach(el=>el.onclick=()=>{who=el.dataset.n;document.querySelectorAll('.pick').forEach(e=>e.classList.toggle('sel',e===el))});
@@ -137,8 +137,8 @@ function radio(){station^=1;step=0;nextT=0;say('You are tuned to '+ST[station].n
 
 /* ===== TEXT TO SPEECH: a different voice for each speaker ===== */
 let VOICES=[],VSEL={},lastSay=0,subT=0;
-const ROLES=['Michael','Michelle','MichelleNude','DJ','Cop','Clerk'];
-const LOOK={Michael:[.9,1],Michelle:[1.1,1],MichelleNude:[1.1,1],DJ:[.8,1.12],Cop:[.7,1.15],Clerk:[1.2,1.05]}; // [pitch, rate]
+const ROLES=['MichaelNude','Micael','Michelle','MichelleNude','DJ','Cop','Clerk'];
+const LOOK={MichaelNude:[.9,1],Michelle:[1.1,1],MichelleNude:[1.25,1.02],Micael:[.8,1],DJ:[.8,1.12],Cop:[.7,1.15],Clerk:[1.2,1.05]}; // [pitch, rate]
 const FEM=/female|zira|samantha|karen|aria|jenny|hazel|susan|victoria|moira|tessa|fiona|emma|sonia|libby|ava|allison|nora|serena|kate/i;
 const MALE=/male|david|mark|daniel|alex|fred|guy|davis|christopher|george|james|ryan|tom|eric|roger|brian|andrew|liam|oliver|arthur|rishi|aaron/i;
 const isF=n=>FEM.test(n),isM=n=>!isF(n)&&MALE.test(n);
@@ -146,7 +146,7 @@ const qual=v=>(/natural|neural|online|premium|enhanced|siri/i.test(v.name)?3:0)+
 function loadVoices(){ // find the best English voices and give each speaker a different one
  VOICES=speechSynthesis.getVoices().filter(v=>/^en/i.test(v.lang)).sort((a,b)=>qual(b)-qual(a));
  const M=VOICES.filter(v=>isM(v.name)),F=VOICES.filter(v=>isF(v.name)),O=VOICES;
- const def={Michael:M[0]||O[0],Michelle:F[0]||O[1]||O[0],DJ:M[1]||M[0]||O[0],Cop:M[2]||M[0]||O[0],Clerk:F[1]||F[0]||O[0],MichelleNude:F[2]||F[1]||F[0]||O[1]||O[0]};
+ const def={MichaelNude:M[0]||O[0],Michelle:F[0]||O[1]||O[0],DJ:M[1]||M[0]||O[0],Cop:M[2]||M[0]||O[0],Clerk:F[1]||F[0]||O[0],MichelleNude:F[2]||F[1]||F[0]||O[1]||O[0],Micael:M[3]||M[1]||M[0]||O[0]};
  ROLES.forEach(r=>{if(!VSEL[r]||!VOICES.find(v=>v.name==VSEL[r]))VSEL[r]=def[r]?def[r].name:''});
  fillVoiceUI();
 }
@@ -163,7 +163,7 @@ function fillVoiceUI(){
  });
 }
 if(window.speechSynthesis){loadVoices();speechSynthesis.onvoiceschanged=loadVoices}
-function say(txt,speaker,force){ // speaker: Michael, Michelle, DJ, Cop or Clerk (also used for customers)
+function say(txt,speaker,force){ // speaker: MichaelNude, Michelle, DJ, Cop or Clerk (also used for customers)
  const now=performance.now();if(!force&&now-lastSay<4000)return;lastSay=now;
  $('sub').textContent=speaker+': '+txt;subT=5;
  if(!window.speechSynthesis)return;
@@ -515,7 +515,7 @@ function buildInterior(type){
   box(10.6,5.6,.2,C.acc,0,3.4,-D/2+.1,false,C.acc);box(10,5,.3,0xcfe9ff,0,3.4,-D/2+.3,false,0xbfe0ff);
   label('MIRROR',0xffffff,0,6.7,-D/2+.8,5);
   [-7,7].forEach(x=>{box(4,.2,.2,0xdddddd,x,3.4,-3,false);box(.2,3.4,.2,0xdddddd,x-1.9,1.7,-3);box(.2,3.4,.2,0xdddddd,x+1.9,1.7,-3);for(let i=0;i<5;i++)box(.5,1.6,.2,POP[(i+(x>0?2:0))%7],x-1.5+i*.75,2.5,-3);solids.push({cx:X(x),cz:Z(-3),hw:2.1,hd:.4})});
-  Object.keys(CHARS).forEach((n,i)=>station(-5+i*5,-1.5,'Play as '+n+(n==who?' (now)':''),0,()=>switchTo(n),CHARS[n].col));
+  {const alt=CHARS[who].alt;station(0,-1.5,'Switch avatar to '+alt,0,()=>switchTo(alt),CHARS[alt].col)}
   break;
  }
  return {g,stations,solids,anim,type,D,W,b:{x0:X(-W/2)+.9,x1:X(W/2)-.9,z0:Z(-D/2)+.9,z1:Z(D/2)-.9},dressSpawn:{x:-W/2+6,z:-8.5}};
@@ -550,7 +550,7 @@ function useStation(){
  if(r&&r.refund){P.cash+=cost||0;say(r.refund,'Clerk',true)}else if(typeof r=='string'&&r)say(r,'Clerk',true);
 }
 function updateStations(){if(inside)inside.anim.forEach(f=>f(T))}
-const LINES={Michael:'Fresh look. Back to business.',Michelle:'Michelle is back in the house.',MichelleNude:'Hi Palm Bay. I am back naked, and I am ready.'};
+const LINES={Micael:'Micael is in the building.',MichaelNude:'Fresh look. Back to business.',Michelle:'Michelle is back in the house.',MichelleNude:'Hi Palm Bay. I am MichelleNude, and I am ready.'};
 function switchTo(name){
  if(name==who)return {refund:'You are already '+name+'.'};
  who=name;buildHero();
@@ -610,11 +610,12 @@ function useE(){ // E key: do a job action, use something inside a building, or 
  const s=nearShop();if(s){say(GREET[s.type],'Clerk',true);enterInterior(s.type,s)}
 }
 
-/* ===== CHARACTERS: real models load from the models folder (m.glb, f1.glb, f2.glb) ===== */
-const CHARS={
- Michael:{file:'m.glb',col:0x5aa0ff,look:[0x2d7dff,0xe0a070,0x3a2a1a,false]},
- Michelle:{file:'f1.glb',col:0xff3d81,look:[0xff3d81,0xc98a5e,0x1a1a2a,true]},
- MichelleNude:{file:'f2.glb',col:0x8b5cf6,look:[0x8b5cf6,0xf0c9a8,0xc2762e,true]}
+/* ===== CHARACTERS: real models load from the models folder (m1, m2, f1, f2) ===== */
+const CHARS={ // alt = who you become with the "Switch avatar" pad in the club dressing room
+ MichaelNude:{file:'m1.glb',alt:'Micael',col:0x5aa0ff,look:[0x2d7dff,0xe0a070,0x3a2a1a,false]},
+ Micael:{file:'m2.glb',alt:'MichaelNude',col:0xff9f6e,look:[0xff7a3d,0x8a5a3a,0x1a1a1a,false]},
+ Michelle:{file:'f1.glb',alt:'MichelleNude',col:0xff3d81,look:[0xff3d81,0xc98a5e,0x1a1a2a,true]},
+ MichelleNude:{file:'f2.glb',alt:'Michelle',col:0x8b5cf6,look:[0x8b5cf6,0xf0c9a8,0xc2762e,true]}
 };
 const MODELS={},MODELPROG={};
 function measure(o){ // true bounding box of the posed model (skinned meshes included)
@@ -629,7 +630,7 @@ function measure(o){ // true bounding box of the posed model (skinned meshes inc
 function fixMats(m){ // the Mixamo/Fuse export marks everything see-through; make skin solid, hair cut-out, glasses clear
  const f=mat=>{
   mat.metalness=0;mat.roughness=.85;mat.roughnessMap=null;mat.metalnessMap=null;if(mat.normalScale)mat.normalScale.set(0,0);if(mat.emissive)mat.emissive.setHex(0);
-  if(mat.map){mat.map.encoding=THREE.LinearEncoding;mat.map.needsUpdate=true;mat.emissiveMap=mat.map;mat.emissive.setRGB(.2,.2,.2)} // this scene is not gamma-corrected, so show textures as they are and keep them readable at night
+  if(mat.map){mat.map.encoding=THREE.LinearEncoding;mat.map.needsUpdate=true;mat.emissiveMap=mat.map;mat.emissive.setRGB(.2,.2,.2)}else if(mat.color&&mat.emissive)mat.emissive.copy(mat.color).multiplyScalar(.2); // this scene is not gamma-corrected, so show textures as they are and keep them readable at night
   const n=(m.name||'')+' '+(mat.name||'');mat.side=THREE.DoubleSide;
   if(/hair/i.test(n)){mat.transparent=false;mat.alphaTest=.5}
   else if(/eyewear|glass/i.test(n)){mat.transparent=true;mat.depthWrite=false}
@@ -638,10 +639,58 @@ function fixMats(m){ // the Mixamo/Fuse export marks everything see-through; mak
  };
  (Array.isArray(m.material)?m.material:[m.material]).forEach(f);
 }
+function buildRig(g,Rg){ // real skeleton (bones start unrotated, so a bone's rotation is in character space: x right, y up, z forward)
+ const bones=[],by={},root=new THREE.Group(),inner=new THREE.Group();
+ Rg.names.forEach(n=>{const b=new THREE.Bone();b.name=n.replace('mixamorig:','');bones.push(b);by[b.name]=b});
+ Rg.parents.forEach((p,i)=>{const a=Rg.pivots[i],q=p>=0?Rg.pivots[p]:[0,0,0];bones[i].position.set(a[0]-q[0],a[1]-q[1],a[2]-q[2]);(p>=0?bones[p]:root).add(bones[i])});
+ inner.add(root);inner.updateMatrixWorld(true);
+ const skel=new THREE.Skeleton(bones),bx=new THREE.Box3(),meshes=[];
+ g.scene.traverse(m=>{if(m.isMesh)meshes.push(m)});
+ meshes.forEach(m=>{
+  const geo=m.geometry,J=geo.attributes._joints,Wt=geo.attributes._weights,n=J.count,si=new Float32Array(n*4),sw=new Float32Array(n*4);
+  const ja=J.array,wa=Wt.array,wd=(wa instanceof Uint8Array)?255:1;
+  for(let i=0;i<n*4;i++){si[i]=ja[i];sw[i]=wa[i]/wd}
+  geo.setAttribute('skinIndex',new THREE.BufferAttribute(si,4));geo.setAttribute('skinWeight',new THREE.BufferAttribute(sw,4));
+  geo.deleteAttribute('_joints');geo.deleteAttribute('_weights');geo.computeBoundingBox();bx.union(geo.boundingBox);
+  (Array.isArray(m.material)?m.material:[m.material]).forEach(mt=>{mt.skinning=true;mt.needsUpdate=true});
+  const sm=new THREE.SkinnedMesh(geo,m.material);sm.name=m.name;sm.frustumCulled=false;sm.bind(skel,new THREE.Matrix4());inner.add(sm);
+ });
+ const h=bx.max.y-bx.min.y;if(!isFinite(h)||h<1e-4)throw new Error('model has no size');
+ const sc=2.7/h,c=bx.getCenter(new THREE.Vector3()),holder=new THREE.Group();
+ inner.scale.setScalar(sc);inner.position.set(-c.x*sc,-bx.min.y*sc,-c.z*sc);holder.add(inner);
+ holder.rig={b:by,hipY:by.Hips?by.Hips.position.y:0,armZ:Rg.armZ===undefined?.3:Rg.armZ,ph:0,amp:0};
+ return holder;
+}
+const ANI=['Hips','Spine','Spine2','Neck','Head','LeftArm','LeftForeArm','RightArm','RightForeArm','LeftUpLeg','LeftLeg','LeftFoot','RightUpLeg','RightLeg','RightFoot'];
+const lerp=(a,b,t)=>a+(b-a)*t;
+function animRig(r,dt){ // idle, walk, run, punch, jump and dance, all driven by code
+ const b=r.b,run=K.ShiftLeft||K.ShiftRight,air=P.y>.05||P.vy>0;
+ r.ph+=dt*(P.moving?(run?14:9):0);r.amp+=((P.moving&&!air?(run?1.35:1):0)-r.amp)*Math.min(1,10*dt);
+ const A=r.amp,s=Math.sin(r.ph),c=Math.cos(r.ph),az=r.armZ,E={};
+ const add=(n,x,y,z)=>{const e=E[n]||(E[n]=[0,0,0]);e[0]+=x||0;e[1]+=y||0;e[2]+=z||0};
+ const th=.65*A,tl=-th*s,tr=th*s,kl=A*(.1+.7*Math.max(0,c)),kr=A*(.1+.7*Math.max(0,-c));
+ add('LeftUpLeg',tl);add('RightUpLeg',tr);add('LeftLeg',kl);add('RightLeg',kr);add('LeftFoot',-(tl+kl)*.55);add('RightFoot',-(tr+kr)*.55);
+ add('LeftArm',.55*s*A,0,-az);add('RightArm',-.55*s*A,0,az);add('LeftForeArm',-(.18+.3*A));add('RightForeArm',-(.18+.3*A));
+ add('Hips',0,.12*s*A,.04*s*A);add('Spine',A*(run?.15:.05),-.1*s*A,0);add('Head',-A*(run?.1:.03));
+ add('Spine2',.02*Math.sin(T*2.2),0,0);add('LeftArm',.02*Math.sin(T*2.2));add('RightArm',-.02*Math.sin(T*2.2)); // breathing
+ let hipDrop=.03*A*(Math.abs(c)-1);
+ if(air){const up=P.vy>0;E.LeftArm=[up?-2.4:-1.4,0,-.2];E.RightArm=[up?-2.4:-1.4,0,.2];E.LeftForeArm=[-.3,0,0];E.RightForeArm=[-.3,0,0];
+  E.LeftUpLeg=[-.6,0,0];E.LeftLeg=[.9,0,0];E.LeftFoot=[-.2,0,0];E.RightUpLeg=[-.15,0,0];E.RightLeg=[.4,0,0];E.RightFoot=[0,0,0];E.Spine=[.05,0,0];hipDrop=up?0:-.04}
+ if(danceT>0&&!air){const d=Math.sin(T*9);E.LeftArm=[-2.1+d*.6,0,-.3];E.RightArm=[-2.1-d*.6,0,.3];E.LeftForeArm=[-.6,0,0];E.RightForeArm=[-.6,0,0];
+  E.LeftUpLeg=[-.3*d,0,0];E.RightUpLeg=[.3*d,0,0];E.LeftLeg=[.4*Math.max(0,d),0,0];E.RightLeg=[.4*Math.max(0,-d),0,0];E.Hips=[0,0,.1*d];hipDrop=-.03*Math.abs(Math.cos(T*9))}
+ if(punchT>0){const u=1-punchT/.3;let x,e,y;
+  if(u<.3){const f=u/.3;x=lerp(0,.7,f);e=lerp(0,-1.6,f);y=lerp(0,-.4,f)}
+  else if(u<.6){const f=(u-.3)/.3;x=lerp(.7,-1.55,f);e=lerp(-1.6,-.05,f);y=lerp(-.4,.35,f)}
+  else{const f=(u-.6)/.4;x=lerp(-1.55,0,f);e=lerp(-.05,0,f);y=lerp(.35,0,f)}
+  E.RightArm=[x,0,az*.2];E.RightForeArm=[e,0,0];E.LeftArm=[-.9,0,-az*.5];E.LeftForeArm=[-1.3,0,0];add('Spine',0,y,0);add('Hips',0,-y*.4,0)}
+ const k=Math.min(1,16*dt);
+ for(const n of ANI){const bn=b[n];if(!bn)continue;const e=E[n]||[0,0,0];bn.rotation.x+=(e[0]-bn.rotation.x)*k;bn.rotation.y+=(e[1]-bn.rotation.y)*k;bn.rotation.z+=(e[2]-bn.rotation.z)*k}
+ if(b.Hips)b.Hips.position.y=r.hipY+hipDrop;
+}
 function prepModel(g){
  const o=g.scene;
  o.traverse(m=>{if(m.isMesh){m.frustumCulled=false;fixMats(m)}});
- if(g.animations&&g.animations.length){const mx=new THREE.AnimationMixer(o);mx.clipAction(g.animations[0]).play();mx.update(.05)} // apply the saved pose once
+ const Rg=g.asset&&g.asset.extras&&g.asset.extras.rig;if(Rg)return buildRig(g,Rg);
  const bx=measure(o),h=bx.max.y-bx.min.y;if(!isFinite(h)||h<1e-4)throw new Error('model has no size');
  const sc=2.7/h,c=bx.getCenter(new THREE.Vector3()),holder=new THREE.Group();
  o.scale.setScalar(sc);o.position.set(-c.x*sc,-bx.min.y*sc,-c.z*sc);holder.add(o);return holder;
@@ -660,7 +709,7 @@ function applyModel(name){
  getModel(name).then(h=>{
   if(!h||who!==name||!hero)return;
   h.position.set(0,0,0);h.rotation.set(0,0,0);
-  hero.children.slice().forEach(ch=>{if(ch!==h)ch.visible=false});hero.add(h);hero.model=h;
+  hero.children.slice().forEach(ch=>{if(ch!==h)ch.visible=false});hero.add(h);hero.model=h;hero.rig=h.rig||null;
  });
 }
 function buildHero(){
@@ -728,7 +777,7 @@ function walk(dt){
  if(P.y>0||P.vy>0){P.vy-=28*dt;P.y+=P.vy*dt;if(P.y<=0){P.y=0;P.vy=0}}
  resolve(P,.6);clampW(P);
  if(P.moving)danceT=0;hero.position.set(P.x,P.y+(danceT>0?Math.abs(Math.sin(T*10))*.4:0),P.z);hero.rotation.y=P.face+(danceT>0?T*6:0);if(danceT>0)danceT-=dt;
- if(hero.model){const m=hero.model,w=T*(K.ShiftLeft?14:9);m.position.y=P.moving?Math.abs(Math.sin(w))*.15:0;m.rotation.z=P.moving?Math.sin(w)*.07:0;m.rotation.x=punchT>0?.5:(P.moving?.12:0)} // bob and lean the model
+ if(hero.rig)animRig(hero.rig,dt);else if(hero.model){const m=hero.model,w=T*(K.ShiftLeft?14:9);m.position.y=P.moving?Math.abs(Math.sin(w))*.15:0;m.rotation.z=P.moving?Math.sin(w)*.07:0;m.rotation.x=punchT>0?.5:(P.moving?.12:0)} // bob and lean the model
  const ph=Math.sin(T*(K.ShiftLeft?14:9))*(P.moving?.9:0);
  hero.lL.rotation.x=ph;hero.lR.rotation.x=-ph;hero.aL.rotation.x=-ph;hero.aR.rotation.x=punchT>0?-1.6:ph;
  if(punchT>0)punchT-=dt;
@@ -844,8 +893,8 @@ async function startGame(){
   $('lt').textContent=tips[i];await steps[i]();$('lb').style.width=((i+1)/steps.length*100)+'%';
  }
  $('load').classList.add('hide');$('game').classList.remove('hide');running=true;
- say(who=='Michael'?'Alright Palm Bay. Let us make some money.':'Palm Bay, I am back. Let us get paid.',who,true);
- setTimeout(()=>Object.keys(CHARS).forEach(n=>{if(n!=who)getModel(n)}),5000); // quietly load the other characters for the dressing room
+ say(who=='MichaelNude'?'Alright Palm Bay. Let us make some money.':'Palm Bay, I am back. Let us get paid.',who,true);
+ setTimeout(()=>getModel(CHARS[who].alt),5000); // quietly load the other characters for the dressing room
 }
 </script>
 </body></html>
